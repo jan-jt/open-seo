@@ -8,6 +8,8 @@ import {
   GscCard,
 } from "@/client/features/dashboard/DashboardCards";
 import { Ga4Card } from "@/client/features/dashboard/Ga4Card";
+import { DataforseoUsageCard } from "@/client/features/dashboard/DataforseoUsageCard";
+import { isHostedClientAuthMode } from "@/lib/auth-mode";
 import { WorkspaceMergeBanner } from "@/client/features/dashboard/WorkspaceMergeBanner";
 import { QueryError } from "@/client/components/QueryState";
 import {
@@ -134,6 +136,10 @@ export function DashboardPage({ projectId }: { projectId: string }) {
           },
         ]
       : []),
+    // Self-host only: the server's own provider account, for every project.
+    ...(isHostedClientAuthMode()
+      ? []
+      : [{ key: "dataforseo", hasData: true, node: <DataforseoUsageCard /> }]),
   ];
 
   return (
